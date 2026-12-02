@@ -15,6 +15,7 @@ function ProfesorEditar() {
     const [form, setForm] = useState({
         nombre: '',
         apellido: '',
+        celular: '',
         email: '',
         password: '',
     })
@@ -48,6 +49,7 @@ function ProfesorEditar() {
                 setForm({
                     nombre: data.nombre || '',
                     apellido: data.apellido || '',
+                    celular: data.celular || '',
                     email: data.email || '',
                     password: '',
                 })
@@ -132,6 +134,7 @@ function ProfesorEditar() {
                 nombre: form.nombre,
                 apellido: form.apellido,
                 email: form.email,
+                celular: form.celular.trim() || null,
             }
 
             if (form.password.trim()) {
@@ -349,6 +352,26 @@ function ProfesorEditar() {
                                     className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                                 />
                             </div>
+                        </div>
+
+                        <div>
+                            <label
+                                htmlFor="celular"
+                                className="mb-1 block text-sm font-medium text-slate-700"
+                            >
+                                Celular (opcional)
+                            </label>
+
+                            <input
+                                id="celular"
+                                name="celular"
+                                type="tel"
+                                value={form.celular}
+                                onChange={handleChange}
+                                maxLength={20}
+                                placeholder="Ej. 987654321"
+                                className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                            />
                         </div>
 
                         <div>
