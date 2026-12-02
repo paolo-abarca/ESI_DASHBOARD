@@ -8,6 +8,7 @@ function Registro() {
     const [form, setForm] = useState({
         nombre: '',
         apellido: '',
+        celular: '',
         email: '',
         password: '',
         confirmarPassword: '',
@@ -47,6 +48,7 @@ function Registro() {
                 body: JSON.stringify({
                     nombre: form.nombre,
                     apellido: form.apellido,
+                    celular: form.celular,
                     email: form.email,
                     password: form.password,
                 }),
@@ -102,6 +104,22 @@ function Registro() {
                             onChange={handleChange}
                             className={inputClass}
                             required
+                        />
+                    </div>
+
+                    <div>
+                        <label htmlFor="celular" className="mb-1 block text-sm font-medium text-slate-700">
+                            Celular (opcional)
+                        </label>
+                        <input
+                            id="celular"
+                            name="celular"
+                            type="tel"
+                            value={form.celular}
+                            onChange={handleChange}
+                            className={inputClass}
+                            placeholder="Ej. 987654321"
+                            maxLength={20}
                         />
                     </div>
 
