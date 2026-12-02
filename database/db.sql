@@ -83,6 +83,8 @@ CREATE TABLE profesor
 
     apellido VARCHAR(50) NOT NULL,
 
+    celular VARCHAR(20) NULL,
+
     email VARCHAR(120) NOT NULL,
 
     password_hash VARCHAR(255),
