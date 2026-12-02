@@ -43,6 +43,7 @@ def login():
                 "id": profesor["id"],
                 "nombre": profesor["nombre"],
                 "apellido": profesor["apellido"],
+                "celular": profesor["celular"],
                 "email": profesor["email"]
             }
         }
@@ -62,10 +63,11 @@ def register():
     apellido = data.get("apellido", "")
     email = data.get("email", "")
     password = data.get("password", "")
+    celular = data.get("celular", "")
 
     if not all(
         isinstance(value, str)
-        for value in (nombre, apellido, email, password)
+        for value in (nombre, apellido, email, password, celular)
     ):
         return {
             "success": False,
@@ -84,11 +86,20 @@ def register():
             "message": "La contraseña debe tener al menos 8 caracteres."
         }, 400
 
+    celular = celular.strip() or None
+
+    if celular and len(celular) > 20:
+        return {
+            "success": False,
+            "message": "El celular no puede superar los 20 caractares."
+        }, 400
+
     profesor = ProfesorService.create(
         nombre=nombre,
         apellido=apellido,
         email=email,
-        password=password
+        password=password,
+        celular=celular
     )
 
     return {
