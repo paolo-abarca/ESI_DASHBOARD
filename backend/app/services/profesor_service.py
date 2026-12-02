@@ -35,6 +35,7 @@ class ProfesorService:
         apellido: str,
         email: str,
         password: str,
+        celular: str | None = None,
         google_id: str | None = None,
         foto_url: str | None = None
     ):
@@ -42,6 +43,7 @@ class ProfesorService:
         nombre = nombre.strip()
         apellido = apellido.strip()
         email = email.strip().lower()
+        celular = celular.strip() if celular and celular.strip() else None
 
         if not nombre:
             raise ValidationError(
@@ -63,6 +65,9 @@ class ProfesorService:
                 "La contraseña del profesor es obligatoria."
             )
 
+        if celular and len(celular) > 20:
+            raise ValidationError("El celular no puede superar los 20 caracteres.")
+
         if ProfesorRepository.exists_by_email(email):
             raise ValidationError(
                 "Ya existe un profesor con ese email."
@@ -73,6 +78,7 @@ class ProfesorService:
         profesor_id = ProfesorRepository.create(
             nombre=nombre,
             apellido=apellido,
+            celular=celular,
             email=email,
             password_hash=password_hash,
             google_id=google_id,
@@ -88,6 +94,7 @@ class ProfesorService:
         apellido: str,
         email: str,
         password: str | None = None,
+        celular: str | None = None,
         google_id: str | None = None,
         foto_url: str | None = None
     ):
@@ -137,12 +144,20 @@ class ProfesorService:
 
             password_hash = generate_password_hash(password)
 
+        celular = celular.strip() if celular and celular.strip() else None
+
+        if celular and len(celular) > 20:
+            raise ValidationError(
+                "El celular no puede superar los 20 caracteres."
+            )
+
         # Comprobar si realmente existen cambios.
         sin_cambios = (
             profesor["nombre"] == nombre
             and profesor["apellido"] == apellido
             and profesor["email"] == email
             and password is None
+            and profesor.get("celular") == celular
             and profesor.get("google_id") == google_id
         )
 
@@ -155,6 +170,7 @@ class ProfesorService:
             apellido=apellido,
             email=email,
             password_hash=password_hash,
+            celular=celular,
             google_id=google_id
         )
 
