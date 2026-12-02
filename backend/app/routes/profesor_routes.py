@@ -55,6 +55,7 @@ def create():
     profesor = ProfesorService.create(
         nombre=data.get("nombre", ""),
         apellido=data.get("apellido", ""),
+        celular=data.get("celular"),
         email=data.get("email", ""),
         password=data.get("password", ""),
         google_id=data.get("google_id"),
@@ -78,6 +79,7 @@ def update(profesor_id):
         profesor_id=profesor_id,
         nombre=data.get("nombre", ""),
         apellido=data.get("apellido", ""),
+        celular=data.get("celular"),
         email=data.get("email", ""),
         password=data.get("password"),
         google_id=data.get("google_id"),
