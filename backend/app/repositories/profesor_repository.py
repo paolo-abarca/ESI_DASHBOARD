@@ -187,7 +187,7 @@ class ProfesorRepository:
             SET
                 nombre = %s,
                 apellido = %s,
-                celular
+                celular = %s,
                 email = %s,
                 google_id = %s
             WHERE id = %s
