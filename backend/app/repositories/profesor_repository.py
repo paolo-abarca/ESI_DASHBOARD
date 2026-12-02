@@ -11,6 +11,7 @@ class ProfesorRepository:
                 id,
                 nombre,
                 apellido,
+                celular,
                 email,
                 google_id,
                 foto_url,
@@ -35,6 +36,7 @@ class ProfesorRepository:
                 nombre,
                 apellido,
                 email,
+                celular,
                 google_id,
                 foto_url,
                 ultimo_login,
@@ -59,6 +61,7 @@ class ProfesorRepository:
                 id,
                 nombre,
                 apellido,
+                celular,
                 email,
                 password_hash,
                 google_id,
@@ -97,6 +100,7 @@ class ProfesorRepository:
         apellido: str,
         email: str,
         password_hash: str,
+        celular: str | None = None,
         google_id: str | None = None,
         foto_url: str | None = None
     ):
@@ -107,16 +111,18 @@ class ProfesorRepository:
             (
                 nombre,
                 apellido,
+                celular,
                 email,
                 password_hash,
                 google_id,
                 foto_url
             )
-            VALUES (%s, %s, %s, %s, %s, %s)
+            VALUES (%s, %s, %s, %s, %s, %s, %s)
             """,
             (
                 nombre,
                 apellido,
+                celular,
                 email,
                 password_hash,
                 google_id,
@@ -146,6 +152,7 @@ class ProfesorRepository:
         apellido: str,
         email: str,
         password_hash: str | None = None,
+        celular: str | None = None,
         google_id: str | None = None
     ):
         if password_hash is not None:
@@ -156,6 +163,7 @@ class ProfesorRepository:
                 SET
                     nombre = %s,
                     apellido = %s,
+                    celular = %s,
                     email = %s,
                     password_hash = %s,
                     google_id = %s
@@ -165,6 +173,7 @@ class ProfesorRepository:
                 (
                     nombre,
                     apellido,
+                    celular,
                     email,
                     password_hash,
                     google_id,
@@ -178,6 +187,7 @@ class ProfesorRepository:
             SET
                 nombre = %s,
                 apellido = %s,
+                celular
                 email = %s,
                 google_id = %s
             WHERE id = %s
@@ -186,6 +196,7 @@ class ProfesorRepository:
             (
                 nombre,
                 apellido,
+                celular,
                 email,
                 google_id,
                 profesor_id
