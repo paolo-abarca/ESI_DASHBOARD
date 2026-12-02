@@ -16,6 +16,7 @@ class AuthRepository:
                     id,
                     nombre,
                     apellido,
+                    celular,
                     email,
                     password_hash,
                     activo
@@ -52,6 +53,7 @@ class AuthRepository:
                     id,
                     nombre,
                     apellido,
+                    celular,
                     email,
                     activo
                 FROM profesor
